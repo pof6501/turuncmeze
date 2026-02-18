@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Turunc Meze · Adana'nın en taze mezecisi</title>
+    <!-- Font Awesome 6 (ücretsiz) ikonlar için -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #fff4e6;  /* sıcak turuncu-alt ton */
+            color: #2d1e12;
+            line-height: 1.5;
+        }
+
+        /* ANA KAPSAM */
+        .container {
+            max-width: 640px;  /* mobil öncelikli ama tablet/destek */
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 30px rgba(231, 126, 34, 0.15);
+            border-radius: 32px 32px 0 0;
+            overflow: hidden;
+            padding-bottom: 100px;  /* sabit butonlar için içerik alanı */
+            position: relative;
+        }
+
+        /* TURUNCU RENK PALETİ (isimle uyumlu) */
+        .turuncu-bg {
+            background: #f15a24;  /* ana turuncu */
+        }
+        .turuncu-text {
+            color: #f15a24;
+        }
+        .turuncu-border {
+            border-color: #f15a24;
+        }
+        .soft-turuncu {
+            background: #ffefe5;
+        }
+
+        /* BAŞLIK & KİMLİK */
+        .hero {
+            background: #f15a24;
+            padding: 24px 20px 30px 20px;
+            color: white;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #b33f12;
+        }
+
+        .hero h2 {
+            font-size: 1.9rem;
+            font-weight: 300;
+            margin-top: -10px;
+            letter-spacing: 4px;
+            word-spacing: 8px;
+        }
+
+        .hero .alt-bilgi {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px 25px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.18);
+            padding: 12px 16px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        .hero .alt-bilgi i {
+            margin-right: 8px;
+        }
+
+        /* adres kartı */
+        .adres-kart {
+            background: white;
+            margin: 24px 18px 18px 18px;
+            padding: 20px 18px;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(241, 90, 36, 0.18);
+            border-left: 6px solid #f15a24;
+            font-size: 1.1rem;
+        }
+
+        .adres-kart i {
+            color: #f15a24;
+            width: 28px;
+            font-size: 1.3rem;
+        }
+
+        .adres-kart a {
+            color: #2d1e12;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #f15a24;
+        }
+
+        .adres-kart .tel-item {
+            margin-top: 14px;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .adres-kart .tel-item i {
+            font-size: 1.6rem;
+        }
+
+        /* GALERİ BAŞLIK */
+        .galeri-baslik {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 28px 18px 12px 18px;
+        }
+
+        .galeri-baslik h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #f15a24;
+            background: #ffdac8;
+            padding: 6px 22px;
+            border-radius: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .galeri-baslik span {
+            font-size: 1.3rem;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            box-shadow: 0 4px 8px #f0c0a8;
+        }
+
+        /* MEZE GRİD - resimler */
+        .meze-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin: 12px 18px 30px 18px;
+        }
+
+        .meze-item {
+            background: #fef7f2;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 12px rgba(241, 90, 36, 0.2);
+            transition: transform 0.2s ease;
+            border: 1px solid #ffe1d0;
+        }
+
+        .meze-item:hover {
+            transform: scale(1.02);
+        }
+
+        .meze-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+            background: #fff0e0;
+        }
+
+        .meze-item .caption {
+            padding: 10px 6px 8px 10px;
+            font-weight: 600;
+            color: #b1440f;
+            background: white;
+            font-size: 0.95rem;
+            border-top: 1px solid #ffcdb5;
+        }
+
+        .meze-item .caption i {
+            color: #f15a24;
+            margin-right: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* özel yemekler / ekstra tatlar (kullanıcı eklemesi) */
+        .ozel-lezzetler {
+            background: #ffefe5;
+            border-radius: 40px;
+            margin: 20px 18px 20px 18px;
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            border: 2px dashed #f15a24;
+        }
+
+        .ozel-lezzetler span {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1d1d1d;
+        }
+
+        .ozel-lezzetler .badge {
+            background: #f15a24;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 0 #9e401b;
+        }
+
+        /* alt instagram / iletişim */
+        .sosyal-alt {
+            display: flex;
+            justify-content: center;
+            margin: 18px 18px 40px 18px;
+            background: white;
+            padding: 18px 12px;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px #f0cbb8;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .sosyal-alt a {
+            text-decoration: none;
+            color: #1d1d1d;
+            font-weight: 600;
+            font-size: 1.35rem;
+            background: #fff0e6;
+            padding: 8px 24px;
+            border-radius: 40px;
+            transition: 0.1s;
+            border: 1px solid #f7bc9a;
+        }
+
+        .sosyal-alt a i {
+            color: #f15a24;
+            margin-right: 8px;
+        }
+
+        /* SABİT WHATSAPP & ARAMA BUTONLARI */
+        .sabit-butonlar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .sabit-butonlar a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #25d366;  /* whatsapp yeşili */
+            color: white;
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            backdrop-filter: blur(2px);
+            border: 2px solid white;
+            width: auto;
+            min-width: 180px;
+            transition: 0.2s;
+        }
+
+        .sabit-butonlar a:last-child {
+            background: #f15a24; /* arama butonu turuncu */
+        }
+
+        .sabit-butonlar a i {
+            font-size: 1.7rem;
+        }
+
+        .sabit-butonlar a:hover {
+            transform: scale(1.05);
+            filter: brightness(0.95);
+        }
+
+        /* sol tarafa da koymak isteyebileceğin için esneklik, ama yine sağda */
+        @media (max-width: 500px) {
+            .sabit-butonlar a {
+                min-width: unset;
+                padding: 14px 18px;
+                font-size: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.9rem;
+            }
+        }
+
+        /* footer ufak */
+        .footer-note {
+            text-align: center;
+            font-size: 1rem;
+            color: #7a5a48;
+            margin: 15px 0 10px;
+        }
+        .footer-note i {
+            color: #f15a24;
+        }
+
+        /* harita ipucu */
+        .harita-ipucu {
+            font-size: 0.95rem;
+            margin-top: 5px;
+            color: #2d1e12;
+            background: #fef1e9;
+            padding: 6px 12px;
+            border-radius: 26px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BAŞLIK TURUNCU KISIM -->
+        <div class="hero">
+            <h1>TURUNC</h1>
+            <h2>meze</h2>
+            <div class="alt-bilgi">
+                <span><i class="fas fa-phone-alt"></i> 0551 882 77 88</span>
+                <span><i class="fab fa-instagram"></i> @turuncmeze</span>
+            </div>
+        </div>
+
+        <!-- ADRES BİLGİLERİ (telefon + konum) -->
+        <div class="adres-kart">
+            <div style="display: flex; gap: 12px;">
+                <i class="fas fa-map-pin"></i>
+                <span><strong>İkizler Köprüsü, Huzurevleri Mh.</strong> Mavi Bulvar Kavşağı, Mavi Metro Apt Altı No:80/E, 01360 Çukurova/Adana</span>
+            </div>
+            <div class="tel-item">
+                <i class="fas fa-mobile-alt"></i> 
+                <a href="tel:05518827788">0551 882 77 88</a> 
+                <span style="font-size:0.9rem; background: #f15a24; color:white; padding:4px 12px; border-radius: 26px; margin-left: 8px;">Hemen Ara</span>
+            </div>
+            <div class="harita-ipucu">
+                <i class="fas fa-location-dot turuncu-text"></i> Mavi Metro yanı – turuncu dükkanı görünce geldiniz!
+            </div>
+        </div>
+
+        <!-- GALERİ BAŞLIĞI (resimlerin kullanımı) -->
+        <div class="galeri-baslik">
+            <h3><i class="fas fa-utensils"></i> mezeler</h3>
+            <span>⚡ 20+ çeşit</span>
+        </div>
+
+        <!-- MEZE GÖRSELLERİ (verdiğin linkler + eklemeler) -->
+        <div class="meze-grid">
+            <!-- her biri ayrı kapak, bazı linkleri doğrudan kullandım -->
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/p/AF1QipMSv9EMMey1MH-jl8T2Gy9dWxnXilX8WZu6gqVp=s1360-w1360-h1020-rw" alt="Humus ve baba ganuş" loading="lazy">
+                <div class="caption"><i class="fas fa-leaf"></i> Humus & Baba Ganuş</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/proxy/px2ArdeChVCE84269-C_KxQPCi9EJbGlYTIWTvPU65EsTgjZ6gNTsg_-veK99mSTJic5dXnXa-i10NHJ69tZu0qIMNRTSTcqmuUFzPtXoLBV_pRwKvwfKIdXQNVlSXx5hziPlK90VAXgsXQgY2oSlhZWiZxiNAc=s1360-w1360-h1020-rw" alt="Fava ve deniz börülcesi" loading="lazy">
+                <div class="caption"><i class="fas fa-fish"></i> Fava & Börülce</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/p/AF1QipOGu0gDa6ZzgoD3tStrnaw-ClHs0ylUyDe34l-W=s1360-w1360-h1020-rw" alt="Patlıcan salata" loading="lazy">
+                <div class="caption"><i class="fas fa-fire"></i> Şakşuka / Patlıcan</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/proxy/IuF-MUuqlIKe9tHKkysNKNfln7VJeyTvK_6QLo9dZzyuMcdjg083sr7Tr-cHzaccr894GL7k7jIEsk7e_g4Czhq0yqSeke0svSxhwdW3_fQt2XhTaKctEkzV32ST100gLr1JYPqsqsg6QGQ1B4vbKgROy5Lb740=s1360-w1360-h1020-rw" alt="Zeytinyağlı yaprak" loading="lazy">
+                <div class="caption"><i class="fas fa-olive"></i> Yaprak Sarma</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/proxy/4Qm6TAoN8Ho6bxNXookoNfzihh0GxZ-RNPNgA3Fcg7ZqwzIguFg9xFIKpgOBFUR84oZUdR8TydMgsDo_OtSCjbsLU5ekeV4GxIzIOUQIH7KWRQft4ojiS0Le_h9bU2JG_OUeoo7cb-rmAvR4S_R2sAUtktIkGFA=s1360-w1360-h1020-rw" alt="Midye dolma" loading="lazy">
+                <div class="caption"><i class="fas fa-mussel"></i> Midye & Karides</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/proxy/O3mCgZicfYCJsyV2s9sD_LLC1s_uRWcDHR3OKAhUFjfUviTIVF3aNRDG5fAv8jd_kmBsdjK5xFQI70eOHcN4WYULGfbi3BCgpFoC5YUZgCWyDsUVL0ncrE9MNS1Q6i_isQAmiDnp_SMvwErRhZSc22OQ5Nul8f0=s1360-w1360-h1020-rw" alt="Peynir tabağı otlu" loading="lazy">
+                <div class="caption"><i class="fas fa-cheese"></i> Otlu Peynir & Ceviz</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/proxy/UZVhcSOszhFc-OmdOMgEjkArNAEjXjs64XQTfPssKAyFe2F-JqtxYdcfR2IQ0q0RilDZSVExNzwTRYh2yTtQWLD_4hu_6pjVwyuvmyx0DELP8sFzHOKMrYrVoxeypkpzJkhO9miMXHb5upsn18EeXBFWm_3yzBs=s1360-w1360-h1020-rw" alt="Acılı ezme" loading="lazy">
+                <div class="caption"><i class="fas fa-pepper"></i> Acılı Ezme / Sumaklı Soğan</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/proxy/uQA19V0sffJJo_Xz6FUho7nLzksxtunRDSt1dc2GwGAZshhU4tmdsfoUbGT2VrzGvW3wt_NnhnuPMbxP8W0f9U4MtFWziKKH73a-EgbBwMy4zC3RItLh0LhxKGGXIPshUjLc41IKxq7SS7Z-RGS0cOHZ61SE8A=s1360-w1360-h1020-rw" alt="Haydari ve yoğurtlu" loading="lazy">
+                <div class="caption"><i class="fas fa-yogurt"></i> Haydari / Sarımsaklı</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/p/AF1QipO96FRK1ODHpThE-r9bi4pJI50ADkMURjDDC1_R=s1360-w1360-h1020-rw" alt="Kızartma çeşitleri" loading="lazy">
+                <div class="caption"><i class="fas fa-potato"></i> Mücver & Kabak kızartma</div>
+            </div>
+            <div class="meze-item">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweouZriV9kKZi2t22dfvm7eBUM_3OMOdOxweM-pjolHCUe8_JtOIOQb7o44jfA4Oj6lke_h6abni2pK4V6PvX2Qlmr6vM6uZWcR5YUvsdUteo3zXN4GTlOO9ktG3cAVXwDHeG_KO6T75Xc0=s1360-w1360-h1020-rw" alt="Mezeler genel" loading="lazy">
+                <div class="caption"><i class="fas fa-plate-wheat"></i> Günün meze tabağı</div>
+            </div>
+            <!-- Kullanıcının ekleme yapabileceği alan: birkaç hayali meze daha ekledik (zenginlik) -->
+            <div class="meze-item" style="border: 2px solid #f15a24;">
+                <img src="https://lh3.googleusercontent.com/proxy/px2ArdeChVCE84269-C_KxQPCi9EJbGlYTIWTvPU65EsTgjZ6gNTsg_-veK99mSTJic5dXnXa-i10NHJ69tZu0qIMNRTSTcqmuUFzPtXoLBV_pRwKvwfKIdXQNVlSXx5hziPlK90VAXgsXQgY2oSlhZWiZxiNAc=s1360-w1360-h1020-rw" alt="Şefin özel mezeler" loading="lazy">
+                <div class="caption"><i class="fas fa-crown"></i> Şefin Mezeleri (Günlük)</div>
+            </div>
+        </div>
+
+        <!-- EKSTRA LEZZET BÖLÜMÜ (kullanıcının kişisel eklemesi) -->
+        <div class="ozel-lezzetler">
+            <span><i class="fas fa-star" style="color: #f15a24;"></i> Modern meze & rakı tabağı</span>
+            <div class="badge"><i class="fas fa-motorcycle"></i> Paket servis var</div>
+        </div>
+
+        <!-- SOSYAL / İNSTAGRAM ALT BİLGİ -->
+        <div class="sosyal-alt">
+            <a href="https://instagram.com/turuncmeze" target="_blank"><i class="fab fa-instagram"></i> @turuncmeze</a>
+            <a href="tel:05518827788"><i class="fas fa-phone"></i> Hemen ara</a>
+        </div>
+
+        <!-- KÜÇÜK NOT -->
+        <div class="footer-note">
+            <i class="fas fa-circle turuncu-text"></i>  Adana'nın en taze mezeleri • İkizler Köprüsü  <i class="fas fa-circle turuncu-text"></i>
+        </div>
+    </div> <!-- container sonu -->
+
+    <!-- SABİT WHATSAPP VE ARAMA BUTONLARI (her yerde görünür) -->
+    <div class="sabit-butonlar">
+        <!-- WhatsApp butonu: numara direkt yazıldı, mesaj gönderme linki -->
+        <a href="https://wa.me/905518827788?text=Merhaba%20Turunc%20Meze,%20sipariş%20veya%20rezervasyon%20yapmak%20istiyorum." target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <!-- Arama butonu (turuncu) -->
+        <a href="tel:05518827788">
+            <i class="fas fa-phone-alt"></i> Hemen Ara
+        </a>
+    </div>
+
+</body>
+</html>
